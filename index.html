@@ -10,22 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="鲜达校园 · 校园冷链配送（网页版）" />
   <title>鲜达校园</title>
+  <link rel="stylesheet" href="./app.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E4A33A'/%3E%3Cpath d='M16 6v20M8 11l16 10M24 11L8 21' stroke='%23F7EBDB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./src/styles/tokens.css" />
-  <link rel="stylesheet" href="./src/styles/base.css" />
-  <link rel="stylesheet" href="./src/styles/components.css" />
-  <link rel="stylesheet" href="./src/styles/pages.css" />
-  <link rel="stylesheet" href="./src/styles/pages-extra.css" />
-  <link rel="stylesheet" href="./src/styles/pages-detail.css" />
-  <link rel="stylesheet" href="./src/styles/pages-rental.css" />
-  <link rel="stylesheet" href="./src/styles/pages-admin.css" />
-  <script type="importmap">
-    { "imports": { "vue": "./vendor/vue.esm-browser.prod.js" } }
-  </script>
 </head>
 <body>
   <div id="app"></div>
   <noscript>请开启 JavaScript 后使用鲜达校园。</noscript>
-  <script type="module" src="./src/main.js"></script>
+  <!-- 打包版：强制走浏览器内后端（纯静态托管，没有 Node 服务） -->
+  <script>window.__FORCE_BROWSER_BACKEND__ = true</script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
