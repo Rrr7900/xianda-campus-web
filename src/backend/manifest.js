@@ -1,0 +1,30 @@
+// 由 tools/gen-backend-manifest.mjs 生成，不要手改。
+// 这些是浏览器端要加载的云函数源码（相对 server/functions/）。
+export const BACKEND_FILES = [
+  'api/auth.js',
+  'api/domains/admin.js',
+  'api/domains/cart.js',
+  'api/domains/catalog.js',
+  'api/domains/delivery.js',
+  'api/domains/order.js',
+  'api/domains/pay.js',
+  'api/domains/rental.js',
+  'api/domains/route.js',
+  'api/domains/temp.js',
+  'api/domains/user.js',
+  'api/index.js',
+  'api/lib/cart-rule.js',
+  'api/lib/config.js',
+  'api/lib/const.js',
+  'api/lib/db.js',
+  'api/lib/err.js',
+  'api/lib/geo.js',
+  'api/lib/idem.js',
+  'api/lib/notify.js',
+  'api/lib/page.js',
+  'api/lib/state.js',
+  'api/lib/temperature.js',
+  'api/lib/transitions.js',
+  'api/router.js',
+  'init/index.js'
+]

@@ -1,0 +1,22 @@
+﻿/* 商品详情 */
+.p-hero { position: relative; height: 260px; display: flex; align-items: center; justify-content: center; }
+.p-hero .p-ph { font-size: 84px; font-weight: 700; color: rgba(92,44,32,.22); }
+.p-hero-COLD { background: var(--amber-100); }
+.p-hero-FROZEN { background: var(--brick-100); }
+.p-hero-AMBIENT { background: var(--cream-300); }
+.p-hero .p-badge { position: absolute; left: 16px; top: 64px; }
+
+/* 支付结果 */
+.pay-box { padding: 40px 20px; text-align: center; }
+.ok-ring { width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 14px;
+  background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+  color: var(--on-primary); font-size: 32px; line-height: 66px;
+  box-shadow: 0 12px 28px rgba(201,135,31,.32); }
+.pay-amt { font-size: 34px; font-weight: 700; color: var(--brick-600); margin: 10px 0 8px; }
+
+/* 搜索输入 */
+.search-inp { flex: 1; height: 36px; padding: 0 12px; border-radius: var(--r-pill);
+  background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+
+/* 调度/管理端表格里的按钮组 */
+.toolrow { display: flex; gap: 6px; flex-wrap: wrap; }

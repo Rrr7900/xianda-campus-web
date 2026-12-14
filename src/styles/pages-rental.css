@@ -1,0 +1,17 @@
+.rd-hero { height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.rd-COLD { background: linear-gradient(160deg, var(--amber-100), var(--cream-200)); }
+.rd-FROZEN { background: linear-gradient(160deg, var(--brick-100), var(--cream-300)); }
+.rd-AMBIENT { background: linear-gradient(160deg, var(--cream-200), var(--cream-300)); }
+.rd-ico { font-size: 56px; }
+.rd-name { font-size: 20px; font-weight: 700; color: var(--brick-700); }
+.rd-spec { font-size: 12px; color: var(--ink-2); }
+
+.rulelist { list-style: none; margin: 0; padding: 0; }
+.rulelist li { display: flex; gap: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.7; padding: 3px 0; }
+.rulelist .n { width: 18px; height: 18px; border-radius: 50%; background: var(--amber-100);
+  color: var(--amber-700); font-size: 11px; text-align: center; line-height: 18px; flex: none; margin-top: 2px; }
+.termlist { list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-2); line-height: 1.9; }
+.termlist li::before { content: "· "; color: var(--amber-600); }
+.agree { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line-soft); cursor: pointer; }
+.agree input { width: 18px; height: 18px; accent-color: var(--amber-500); }

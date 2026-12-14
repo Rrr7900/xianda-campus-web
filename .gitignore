@@ -1,0 +1,8 @@
+# 运行时数据 / 截图 / 打包产物
+server/data/
+shots/
+cloudbase-static/
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db

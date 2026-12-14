@@ -1,0 +1,13 @@
+import { call } from './index.js'
+export const plans = () => call('rental.plans', {}, { silent: true })
+export const stock = (stationId) => call('rental.stock', { stationId }, { silent: true })
+export const preview = (d) => call('rental.preview', d, { loading: true })
+export const create = (d) => call('rental.create', d, { loading: '创建租赁单', idem: true })
+export const list = (d) => call('rental.list', d || {}, { silent: true })
+export const detail = (rentalNo) => call('rental.detail', { rentalNo })
+export const renew = (rentalNo, days) => call('rental.renew', { rentalNo, days }, { loading: '续租中', idem: true })
+export const applyReturn = (rentalNo) => call('rental.applyReturn', { rentalNo }, { loading: true, idem: true })
+export const cancel = (rentalNo) => call('rental.cancel', { rentalNo }, { loading: true, idem: true })
+export const pickup = (rentalNo, code) => call('rental.pickup', { rentalNo, code }, { loading: '核销中', idem: true })
+export const confirmReturn = (rentalNo, code) => call('rental.confirmReturn', { rentalNo, code }, { loading: '收件中', idem: true })
+export const inspect = (d) => call('rental.inspect', d, { loading: '提交质检' })
