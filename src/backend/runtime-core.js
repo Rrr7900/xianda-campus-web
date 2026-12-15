@@ -59,6 +59,14 @@ export function createRuntime({ apiMain, initMain, rawFind, rawInsert, flush }) 
               source: 'ble', seq: i, offline: false
             })
           })
+
+          // 演示：预置一条 L2 待处理告警（真实告警要连续越界 10 分钟才生成）
+          rawInsert('temp_alarms', {
+            orderNo: o2.data.orderNo, orderNos: [o2.data.orderNo], taskNo,
+            sensorNo: 'S005', level: 2, rule: '连续越界 10 分钟',
+            deviation: 20, minutes: 12,
+            startedAt: Date.now() - 15 * 60000, status: 'open', handledBy: ''
+          })
         }
       }
 
