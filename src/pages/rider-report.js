@@ -29,6 +29,8 @@ export default {
         result.value = r.judge
         if (r.judge.level >= 2) {
           toast('已越界，告警已发出')
+        } else if (r.judge.inBase === false) {
+          toast('已越界，已记录')
         } else {
           toast('已记录')
         }
@@ -74,9 +76,12 @@ export default {
         </div>
 
         <div v-if="result" class="card" style="margin-top:12px"
-             :style="{ background: result.level >= 2 ? 'var(--brick-100)' : result.level === 1 ? 'var(--amber-100)' : 'var(--amber-50)' }">
+             :style="{ background: result.level >= 2 ? 'var(--brick-100)' : (result.inBase === false || result.level === 1) ? 'var(--amber-100)' : 'var(--amber-50)' }">
           <div class="t-strong">
-            {{ result.level >= 2 ? '已越界，触发告警' : result.level === 1 ? '轻微越界，已记录' : '温度正常，已记录' }}
+            {{ result.level >= 2 ? '已越界，触发告警'
+               : result.inBase === false ? '已越界，已记录（连续 10 分钟触发告警）'
+               : result.level === 1 ? '轻微越界，已记录'
+               : '温度正常，已记录' }}
           </div>
           <div class="t-xs t-ink2" style="margin-top:4px">
             基线 {{ (result.base[0] / 10).toFixed(0) }} ~ {{ (result.base[1] / 10).toFixed(0) }}℃ · 本单结论 {{ result.conclusion }}
