@@ -1129,7 +1129,7 @@ var Tg=Object.create;var $i=Object.defineProperty;var Ag=Object.getOwnPropertyDe
         </div>
       </template>
     </div>
-  `}});var Zv={};Ae(Zv,{default:()=>Nk});var kk,Nk,Qv=ie(()=>{we();Fe();Ma();Se();kk=["4.0","6.0","12.0","-18.0"],Nk={name:"RiderReportPage",setup(){let e=de.params.taskNo,t=M("4.0"),n=M(!1),s=M(null);function a(o){let l=Math.round(Number(t.value)*10)+o;t.value=(l/10).toFixed(1),s.value=null}async function i(){let o=Number(t.value);if(!isFinite(o))return K("温度格式不对");if(!n.value){n.value=!0;try{let l=await Uv(e,Math.round(o*10),"manual");s.value=l.judge,l.judge.level>=2?K("已越界，告警已发出"):K("已记录")}catch(l){K(l.message)}finally{n.value=!1}}}async function r(o){t.value=o,await i()}return ne(()=>{}),{taskNo:e,value:t,quick:r,QUICK:kk,step:a,submit:i,submitting:n,result:s,back:qe,navigate:J}},template:`
+  `}});var Zv={};Ae(Zv,{default:()=>Nk});var kk,Nk,Qv=ie(()=>{we();Fe();Ma();Se();kk=["4.0","6.0","12.0","-18.0"],Nk={name:"RiderReportPage",setup(){let e=de.params.taskNo,t=M("4.0"),n=M(!1),s=M(null);function a(o){let l=Math.round(Number(t.value)*10)+o;t.value=(l/10).toFixed(1),s.value=null}async function i(){let o=Number(t.value);if(!isFinite(o))return K("温度格式不对");if(!n.value){n.value=!0;try{let l=await Uv(e,Math.round(o*10),"manual");s.value=l.judge,l.judge.level>=2?K("已越界，告警已发出"):l.judge.inBase===!1?K("已越界，已记录"):K("已记录")}catch(l){K(l.message)}finally{n.value=!1}}}async function r(o){t.value=o,await i()}return ne(()=>{}),{taskNo:e,value:t,quick:r,QUICK:kk,step:a,submit:i,submitting:n,result:s,back:qe,navigate:J}},template:`
     <div class="page has-actionbar">
       <header class="topbar">
         <button class="back" aria-label="返回" @click="back('/rider/tasks')">‹</button>
@@ -1155,9 +1155,12 @@ var Tg=Object.create;var $i=Object.defineProperty;var Ag=Object.getOwnPropertyDe
         </div>
 
         <div v-if="result" class="card" style="margin-top:12px"
-             :style="{ background: result.level >= 2 ? 'var(--brick-100)' : result.level === 1 ? 'var(--amber-100)' : 'var(--amber-50)' }">
+             :style="{ background: result.level >= 2 ? 'var(--brick-100)' : (result.inBase === false || result.level === 1) ? 'var(--amber-100)' : 'var(--amber-50)' }">
           <div class="t-strong">
-            {{ result.level >= 2 ? '已越界，触发告警' : result.level === 1 ? '轻微越界，已记录' : '温度正常，已记录' }}
+            {{ result.level >= 2 ? '已越界，触发告警'
+               : result.inBase === false ? '已越界，已记录（连续 10 分钟触发告警）'
+               : result.level === 1 ? '轻微越界，已记录'
+               : '温度正常，已记录' }}
           </div>
           <div class="t-xs t-ink2" style="margin-top:4px">
             基线 {{ (result.base[0] / 10).toFixed(0) }} ~ {{ (result.base[1] / 10).toFixed(0) }}℃ · 本单结论 {{ result.conclusion }}
