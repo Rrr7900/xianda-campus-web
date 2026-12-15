@@ -100,6 +100,9 @@ async function sync() {
 
   const my = ++token
   view.loading = true
+  // 先卸载旧页面再加载新页面：否则旧页面会带着新路由的参数重建，
+  // 用空参数请求一次接口，冒出一个「商品不存在 / 订单不存在」的假 toast。
+  view.component = null
   try {
     const mod = await hit.r.page()
     if (my !== token) return
