@@ -4,7 +4,8 @@ import { store, refreshCartBadge } from '../store.js'
 import * as catalog from '../api/catalog.js'
 import * as order from '../api/order.js'
 import ProductCard from '../components/ProductCard.js'
-import { toast } from '../ui.js'
+import addressApi from '../api/address.js'
+import { toast, pickAction } from '../ui.js'
 
 export default {
   name: 'HomePage',
@@ -13,6 +14,8 @@ export default {
     const loading = ref(true)
     const categories = ref([])
     const products = ref([])
+    const building = ref('北区5栋')
+    const addresses = ref([])
 
     async function load() {
       loading.value = true
@@ -39,9 +42,36 @@ export default {
       } catch (e) {}
     }
 
-    onMounted(() => { load(); refreshCartBadge() })
+    /** 顶部楼栋来自默认收货地址；点「切换」换默认地址 */
+    async function loadAddress() {
+      try {
+        const r = await addressApi.list()
+        addresses.value = r.list || []
+        const def = addresses.value.filter(a => a.isDefault)[0] || addresses.value[0]
+        if (def) building.value = def.buildingId
+      } catch (e) {}
+    }
 
-    return { loading, categories, products, quickAdd, navigate, store }
+    async function switchBuilding() {
+      if (!addresses.value.length) {
+        toast('先去添加一个收货地址')
+        return navigate('/address-edit/new')
+      }
+      const idx = await pickAction('切换收货地址', addresses.value.map(a => ({
+        label: a.buildingId + ' ' + a.room + (a.isDefault ? '（默认）' : '')
+      })))
+      if (idx < 0) return
+      const a = addresses.value[idx]
+      try {
+        await addressApi.setDefault(a._id)
+        building.value = a.buildingId
+        toast('已切换到 ' + a.buildingId)
+      } catch (e) {}
+    }
+
+    onMounted(() => { load(); loadAddress(); refreshCartBadge() })
+
+    return { loading, categories, products, quickAdd, navigate, store, building, switchBuilding }
   },
   template: `
     <div class="page">
@@ -49,8 +79,9 @@ export default {
         <div class="row-between">
           <div class="row gap-8">
             <span style="font-size:14px">❄</span>
-            <strong style="font-size:16px">北区5栋</strong>
-            <span class="pill" style="margin:0;padding:3px 10px;font-size:11px">切换</span>
+            <strong style="font-size:16px">{{ building }}</strong>
+            <button class="pill" style="margin:0;padding:3px 10px;font-size:11px;border:none;cursor:pointer"
+                    @click="switchBuilding">切换</button>
           </div>
           <button class="hero-ico" @click="navigate('/cart')" aria-label="购物车">
             🧺<span v-if="store.cartCount > 0" class="hero-badge">{{ store.cartCount }}</span>
