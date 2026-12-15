@@ -151,7 +151,42 @@ node tools/smoke.js           # 49 项断言：27 个页面用到的接口全部
 
 资源全部用相对路径，所以项目页 `https://<用户名>.github.io/<仓库名>/` 也能正常加载。
 
+### 0.1 打包发布（GitHub Pages 用，3 个请求）
+
+首页那版是「源码直出」：浏览器要发约 100 个请求（8 CSS + 65 前端模块 + 26 云函数模块），
+在慢网络上会非常慢。所以真正发布的是打包版：
+
+```bash
+node tools/build-pages.mjs     # 需要 D:\\dsh工作区\\bin\\esbuild.exe（单文件版，不走 npm install）
+```
+
+产出 `dist/`：
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| `index.html` | 1.2 KB | 引 1 个 css + 1 个 js；内联 `window.__FORCE_BROWSER_BACKEND__ = true` |
+| `app.js` | 366 KB（gzip 125 KB） | 前端全部模块 + Vue + **云函数源码** + 浏览器内后端，一个文件 |
+| `app.css` | 24 KB（gzip 5.9 KB） | 8 个样式合并 |
+| `.nojekyll` | 0 | 关掉 Jekyll |
+
+`app.js` 里云函数的 `require('wx-server-sdk')` 由 esbuild 解析到 `node_modules/wx-server-sdk`，
+它再指向 `src/backend/sdk-global.js`（内存数据库 + localStorage）。所以线上**不需要** `server/functions/` 里的文件被浏览器逐个加载。
+
+发布到 GitHub Pages（Pages 源是 `gh-pages` 分支）：
+
+```bash
+$env:GH_TOKEN = "github_pat_xxx"
+node tools/deploy-pages.mjs
+```
+
+它会把 `gh-pages` 分支整分支替换成只剩 `dist/` 里的 4 个文件。
+
+> 注意：`src/backend/index.js` 已经被改成「打包版」（静态 import 云函数的 CJS 源码），
+> 源码直出模式下浏览器没法加载它；本地开发用 `node server/index.js` 的 HTTP 后端即可。
+
 ### 1. 走云开发（推荐，长期可用、手机随时能开）
+
+
 
 前端调 `https://<环境ID>.service.tcloudbase.com/api`（云开发「HTTP 访问服务」），后端仍是同一套云函数，
 数据库也是小程序那套云数据库——网页下的单，小程序端能看到。

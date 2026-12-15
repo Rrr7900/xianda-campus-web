@@ -45,7 +45,7 @@ $baseTree = (Invoke-GitHub -Method GET -Uri "$api/git/commits/$baseCommit").tree
 Write-Host "基准提交: $baseCommit"
 
 # ---- 1. 收集文件 ----
-$excludeDirs = @("shots", "node_modules", ".git", "cloudbase-static")
+$excludeDirs = @("shots", "node_modules", ".git", "cloudbase-static", "dist", ".github")
 $files = Get-ChildItem -Path $root -Recurse -File -Force | Where-Object {
   $rel = $_.FullName.Substring($root.Length + 1).Replace("\", "/")
   $parts = $rel.Split("/")

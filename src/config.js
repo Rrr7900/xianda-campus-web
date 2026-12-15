@@ -29,6 +29,8 @@ export const IS_CLOUD = API_BASE !== ''
 function detectBrowserBackend() {
   try {
     const q = new URLSearchParams(location.search)
+    // 打包版页面（GitHub Pages）会在 index.html 里设这个标记，保证总走浏览器内后端
+    if (typeof window !== 'undefined' && window.__FORCE_BROWSER_BACKEND__) return true
     if (q.get('backend') === 'browser') return true
     if (q.get('backend') === 'http') return false
     if (/\.github\.io$/i.test(location.hostname)) return true

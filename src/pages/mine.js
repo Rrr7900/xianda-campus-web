@@ -2,6 +2,7 @@ import { ref, computed, onMounted } from 'vue'
 import { navigate } from '../router.js'
 import { store, refreshSession, isRider, isAdmin } from '../store.js'
 import { call } from '../api/index.js'
+import { IN_BROWSER_BACKEND } from '../config.js'
 import { toast, pickAction } from '../ui.js'
 
 const ROLES = [
@@ -54,9 +55,17 @@ export default {
       } catch (e) {}
     }
 
+    /** 纯静态版的数据在本机浏览器里；测试完想从头再来就点这里 */
+    async function resetDemo() {
+      const i = await pickAction('重置演示数据？', [{ label: '清空本机数据并重新播种', danger: true }])
+      if (i !== 0) return
+      try { localStorage.removeItem('xd_backend_v1') } catch (e) {}
+      location.reload()
+    }
+
     onMounted(() => {})
 
-    return { store, roleText, points, switchRole, applyRider, isRider, isAdmin, navigate }
+    return { store, roleText, points, switchRole, applyRider, isRider, isAdmin, navigate, resetDemo, browserBackend: IN_BROWSER_BACKEND }
   },
   template: `
     <div class="page">
@@ -94,6 +103,14 @@ export default {
           <div v-if="isAdmin()" class="cell" @click="navigate('/admin/orders')">
             <span class="label">运营 / 站点后台</span>
             <span class="badge badge-line">admin</span>
+            <span class="arrow">›</span>
+          </div>
+        </div>
+
+        <div v-if="browserBackend" class="cells" style="margin-top:12px">
+          <div class="cell" @click="resetDemo">
+            <span class="label">重置演示数据</span>
+            <span class="value t-muted">仅本机浏览器</span>
             <span class="arrow">›</span>
           </div>
         </div>
