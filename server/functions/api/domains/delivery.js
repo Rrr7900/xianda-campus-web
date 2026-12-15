@@ -157,7 +157,7 @@ async function outbound(ctx, data) {
   }
 
   await eachOrder(task, 'delivery.outbound', { operatorRole: 'rider', riderId: ctx.openid });
-  await db.updateById(COLL.deliveries, task._id, { status: 'PICKING' });
+  await db.updateById(COLL.deliveries, task._id, { status: 'OUTBOUND' });
   return { ok: true };
 }
 

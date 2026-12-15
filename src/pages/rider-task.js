@@ -19,7 +19,7 @@ export default {
       if (!t) return []
       return [
         { key: 'ACCEPTED', label: '接单', done: !!t.acceptedAt || t.status !== 'PENDING' },
-        { key: 'PICKING', label: '备货装箱', done: ['PICKING', 'PICKED', 'DELIVERED'].indexOf(t.status) >= 0 },
+        { key: 'PICKING', label: '备货装箱', done: ['PICKING', 'OUTBOUND', 'PICKED', 'DELIVERED'].indexOf(t.status) >= 0 },
         { key: 'PICKED', label: '扫码取货', done: ['PICKED', 'DELIVERED'].indexOf(t.status) >= 0 },
         { key: 'DELIVERED', label: '送达', done: t.status === 'DELIVERED' }
       ]
@@ -56,6 +56,9 @@ export default {
       try { await fn(); toast(okText || '已完成'); load() } catch (e) {} finally { busy.value = false }
     }
 
+    function start() { act(() => delivery.startPicking(task.value.taskNo), '开始备货') }
+    function shipOut() { act(() => delivery.outbound(task.value.taskNo), '已出库') }
+
     async function pickup() {
       const code = await promptText('扫码取货', '扫不了就手输单号或任务号', '直接点确定也可核销')
       if (code === null) return
@@ -78,7 +81,7 @@ export default {
     }
 
     onMounted(load)
-    return { loading, data, task, steps, busy, bindBox, pickup, deliver, abnormal, act, load, navigate, back }
+    return { loading, data, task, steps, busy, bindBox, pickup, deliver, abnormal, act, start, shipOut, load, navigate, back }
   },
   template: `
     <div class="page has-actionbar">
@@ -135,9 +138,9 @@ export default {
 
         <div class="actionbar">
           <button v-if="task.status === 'ACCEPTED'" class="btn btn-primary btn-lg btn-block"
-                  @click="act(() => delivery.startPicking(task.taskNo), '开始备货')">开始备货装箱</button>
+                  @click="start">开始备货装箱</button>
           <button v-else-if="task.status === 'PICKING'" class="btn btn-primary btn-lg btn-block"
-                  @click="act(() => delivery.outbound(task.taskNo), '已出库')">出库</button>
+                  @click="shipOut">出库</button>
           <button v-else-if="task.status === 'OUTBOUND'" class="btn btn-primary btn-lg btn-block" @click="pickup">扫码取货</button>
           <button v-else-if="task.status === 'PICKED'" class="btn btn-primary btn-lg btn-block" @click="deliver">确认送达</button>
           <button v-else class="btn btn-ghost btn-lg btn-block" @click="navigate('/rider/tasks')">返回任务列表</button>

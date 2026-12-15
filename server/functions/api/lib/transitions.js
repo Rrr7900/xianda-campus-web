@@ -82,7 +82,7 @@ const ORDER_TRANSITIONS = [
     },
     effect: async (tx, o) => {
       await tx.collection(COLL.deliveries).where({ taskNo: o.delivery.taskNo }).update({
-        data: { boxId: o.delivery.boxId, sensorNo: o.delivery.sensorNo, status: 'PICKING' }
+        data: { boxId: o.delivery.boxId, sensorNo: o.delivery.sensorNo, status: 'OUTBOUND' }
       });
       return { ok: true };
     }
